@@ -1,0 +1,112 @@
+/* Sizes are in the home page's --unit (see HomePage.module.css). The line from the
+   sentence ends at the title, so moving the title means moving its end in lines.js. */
+.layout {
+  --dice-size: calc(360 * var(--unit));
+
+  display: grid;
+  grid-template-columns: 1fr calc(1.6 * var(--dice-size));
+}
+
+/* The area that can be dragged. Up and down still scrolls the page on phones. */
+.handle {
+  display: grid;
+  grid-row: 1;
+  grid-column: 2;
+  place-items: center;
+  height: calc(1.5 * var(--dice-size));
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+.dice {
+  width: var(--dice-size);
+  height: var(--dice-size);
+  transform-style: preserve-3d;
+}
+
+.side,
+.side:hover {
+  position: absolute;
+  inset: 0;
+  background: none;
+  backface-visibility: hidden;
+}
+
+.side img {
+  width: 100%;
+  height: 100%;
+}
+
+/* useDiceSpin.js sets how much shade falls on each side as it turns. */
+.side::after {
+  position: absolute;
+  inset: 0;
+  background: #212121;
+  content: '';
+  opacity: var(--shade);
+}
+
+.text {
+  grid-row: 1;
+  grid-column: 1;
+  padding-top: calc(238 * var(--unit));
+}
+
+.title {
+  margin: 0;
+  font-size: calc(30 * var(--unit));
+  font-weight: 500;
+  line-height: calc(38 * var(--unit));
+}
+
+.text p {
+  max-width: 30rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.button {
+  margin-top: 0.5rem;
+  padding: 0.35em 1.1em;
+  border: 2px solid;
+  border-radius: 2em;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: var(--color-text);
+    color: var(--color-background);
+  }
+}
+
+@media (width < 900px) or (aspect-ratio < 4/5) {
+  .layout {
+    --dice-size: calc(205 * var(--unit));
+
+    grid-template-columns: 1fr;
+  }
+
+  .handle,
+  .text {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .text {
+    padding-top: calc(14 * var(--unit));
+  }
+
+  .title {
+    font-size: calc(22 * var(--unit));
+    line-height: calc(26 * var(--unit));
+  }
+}

@@ -1,0 +1,101 @@
+.logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible; /* letters can drift past the logo's edges */
+}
+
+.logo path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* The drop moves "translate", which leaves "transform" free for the floating.
+   The delay and distance come from useDroppingShapes.js. */
+.dropping path {
+  animation: drop 0.75s var(--drop-delay, 0s) backwards;
+}
+
+/* Once scrolling starts, the dots change color one after another, with a bounce.
+   HomeScene.jsx sets data-colored. */
+.logo [data-dot] {
+  transition: fill 0.2s var(--pop-delay);
+}
+
+.logo [data-dot='j'] {
+  --dot-color: var(--color-graphic);
+  --pop-delay: 0s;
+}
+
+.logo [data-dot='period'] {
+  --dot-color: var(--color-digital);
+  --pop-delay: 0.08s;
+}
+
+.logo [data-dot='i'] {
+  --dot-color: var(--color-branding);
+  --pop-delay: 0.16s;
+}
+
+[data-colored] .logo [data-dot] {
+  fill: var(--dot-color);
+  animation: pop 0.6s var(--pop-delay);
+}
+
+/* Keeps the drop going if scrolling starts before the dots have landed. */
+[data-colored] .dropping [data-dot] {
+  animation:
+    drop 0.75s var(--drop-delay, 0s) backwards,
+    pop 0.6s var(--pop-delay);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-colored] [data-dot] {
+    animation: none !important;
+  }
+}
+
+/* Grows, then settles like a spring. */
+@keyframes pop {
+  0% {
+    scale: 1;
+  }
+  30% {
+    scale: 1.55;
+  }
+  55% {
+    scale: 0.88;
+  }
+  78% {
+    scale: 1.1;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes drop {
+  0% {
+    translate: 0 var(--drop-from);
+    animation-timing-function: cubic-bezier(0.4, 0, 1, 0.8);
+  }
+  52% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  68% {
+    translate: 0 -34px;
+    animation-timing-function: ease-in;
+  }
+  84% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  92% {
+    translate: 0 -8px;
+    animation-timing-function: ease-in;
+  }
+  100% {
+    translate: 0 0;
+  }
+}

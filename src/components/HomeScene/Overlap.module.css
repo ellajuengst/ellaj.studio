@@ -1,0 +1,142 @@
+/* Placed in HomeScene's drawing, in its coordinates times --unit. */
+.sentence {
+  position: absolute;
+  top: calc(1750 * var(--unit));
+  left: 0;
+  width: calc(2 * 814 * var(--unit)); /* so its middle is the window's */
+  max-width: none;
+  margin: 0;
+  font-size: calc(42 * var(--unit));
+  font-weight: 500;
+  line-height: calc(54 * var(--unit));
+  text-align: center;
+}
+
+.graphic {
+  --side: -1;
+
+  color: var(--color-graphic);
+}
+
+.digital {
+  color: var(--color-digital);
+}
+
+.branding {
+  --side: 1;
+
+  color: var(--color-branding);
+}
+
+.part {
+  display: inline-block;
+  opacity: 0; /* until it's scrolled to */
+}
+
+.balls {
+  --size: calc(94 * var(--unit));
+
+  position: absolute;
+  top: calc(1884 * var(--unit));
+  left: calc(814 * var(--unit) - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+}
+
+.top,
+.side {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/*
+ * These animations never play by themselves. They're paused, and starting them "earlier"
+ * shows a later moment: --grown and --met (0 to 1, from HomeScene.jsx) say which one.
+ */
+.top {
+  animation:
+    grow 1s linear calc(-1s * var(--grown, 0)) both paused,
+    bump 1s linear calc(-1s * var(--met, 0)) both paused;
+}
+
+/* These start just outside the window, a little lower. They end up as the bottom two
+   circles of a Venn diagram. */
+.side {
+  animation: collide 1s linear calc(-1s * var(--met, 0)) both paused;
+}
+
+.tint {
+  opacity: 0.38;
+}
+
+@keyframes grow {
+  0% {
+    scale: 0;
+    animation-timing-function: ease-in-out;
+  }
+  65% {
+    scale: 1.15;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+/* The balls touch at 60%. They squash together, then settle overlapped.
+   The two animations share their timing. */
+@keyframes collide {
+  0% {
+    translate: calc(var(--side) * (50cqw + var(--size))) 54%;
+  }
+  60% {
+    translate: calc(var(--side) * 84%) 54%;
+    animation-timing-function: ease-out;
+  }
+  78% {
+    translate: calc(var(--side) * 14%) 59%;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    translate: calc(var(--side) * 31%) 54%;
+  }
+}
+
+/* With transform, as grow has the scale. */
+@keyframes bump {
+  0%,
+  60% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  78% {
+    transform: translateY(-18%) scale(0.92, 1.08);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* On phones and upright tablets each part has its own line. */
+@media (width < 900px) or (aspect-ratio < 4/5) {
+  .sentence {
+    top: calc(1200 * var(--unit));
+    width: calc(390 * var(--unit));
+    font-size: calc(26 * var(--unit));
+    line-height: calc(34 * var(--unit));
+  }
+
+  .part {
+    display: block;
+  }
+
+  .balls {
+    --size: calc(66 * var(--unit));
+
+    top: calc(1346 * var(--unit));
+    left: calc(195 * var(--unit) - var(--size) / 2);
+  }
+}

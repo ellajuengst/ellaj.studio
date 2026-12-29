@@ -1,0 +1,41 @@
+/* Design tokens: change the values here and the whole site follows. */
+:root {
+  /* light-dark() picks the first value in light mode, the second in dark. */
+  color-scheme: light dark;
+  --color-background: light-dark(#fff, #212121);
+  --color-text: light-dark(#212121, #fff);
+  --color-line: light-dark(#d3d3d3, #4a4a4a); /* thin rules between things */
+
+  --color-card: light-dark(#f6f6f6, #2d2d2d); /* soft panels */
+
+  /* The three kinds of work: the logo's dots and the lines from them. */
+  --color-graphic: light-dark(#e2443b, #ff665b);
+  --color-digital: light-dark(#ec5ed6, #f277df);
+  --color-branding: light-dark(#4a79ef, #7099ff);
+
+  --font-body: 'Afacad Variable', system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --font-logo: Ellaj, var(--font-body);
+
+  --text-body: 1.125rem;
+  --text-medium: clamp(1.125rem, 0.85rem + 0.7vw, 1.4375rem);
+  --text-large: clamp(1.125rem, 0.9rem + 1vw, 1.75rem);
+
+  --space-s: 0.5rem;
+  --space-m: 1.5rem;
+  --space-l: 4rem;
+
+  --header-height: 4rem;
+  --page-width: 72rem;
+  --list-width: min(100vw - 2 * var(--space-m), clamp(60rem, 73.4vw, 80rem)); /* the work page's list, and project pages */
+  --text-width: 65ch;
+}
+
+/* Set by the light/dark switch (see theme.js). */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

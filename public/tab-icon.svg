@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-82 -55 164 164">
+  <!-- The home page's three overlapping balls (see Overlap.module.css). The colors match src/styles/tokens.css. -->
+  <style>
+    .graphic { fill: #e2443b }
+    .digital { fill: #ec5ed6 }
+    .branding { fill: #4a79ef }
+    @media (prefers-color-scheme: dark) {
+      .graphic { fill: #ff665b }
+      .digital { fill: #f277df }
+      .branding { fill: #7099ff }
+    }
+  </style>
+  <circle class="graphic" cx="-31" cy="54" r="50" />
+  <circle class="branding" cx="31" cy="54" r="50" />
+  <circle class="digital" r="50" />
+  <!-- See-through copies, which tint the parts that overlap. -->
+  <circle class="graphic" cx="-31" cy="54" r="50" opacity="0.38" />
+  <circle class="branding" cx="31" cy="54" r="50" opacity="0.38" />
+</svg>

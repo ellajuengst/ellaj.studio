@@ -1,0 +1,32 @@
+/* A filled pill in the project's color. */
+.button {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.55em 1.5em;
+  border-radius: 2em;
+  background: var(--project-dark);
+  color: #fff;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.arrow {
+  width: 1.15em;
+  margin-left: 0.15em;
+  vertical-align: -0.08em;
+  transition: translate 0.2s ease-out;
+}
+
+/* It darkens, instead of the usual highlight. */
+@media (hover: hover) {
+  .button:hover {
+    background: color-mix(in srgb, var(--project-dark), #000 20%);
+    color: #fff;
+  }
+
+  .button:hover .arrow {
+    translate: 0.2em 0;
+  }
+}

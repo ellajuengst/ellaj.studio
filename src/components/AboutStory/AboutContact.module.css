@@ -1,0 +1,48 @@
+/* Sizes are from the design, times --unit (see AboutStory.module.css). Below it is --space-l of space, from the Layout. */
+.contact {
+  position: relative;
+  margin-top: calc(150 * var(--unit));
+
+  /* The page ends a little below the photo. In short windows it ends half a window below
+     the photo's middle, so that this is centered, as long as the photo fits. */
+  height: calc(145 * var(--unit) + clamp(290 * var(--unit), 50svh, 341 * var(--unit)) - var(--space-l));
+}
+
+.photo {
+  position: absolute;
+  top: calc(-101 * var(--unit));
+  left: max(50% + 38 * var(--unit), 50% - 210 * var(--unit) + 13rem); /* clear of the email address */
+  width: calc(182 * var(--unit));
+  rotate: 8.7deg;
+  filter: drop-shadow(2px 5px 5px rgb(0 0 0 / 0.28));
+}
+
+/* Clear tape. It's partly see-through, so it works on both light and dark. */
+.tape {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 58%;
+  height: auto;
+  translate: -50% -52%;
+  rotate: -5deg;
+}
+
+/* Phones and upright tablets: the photo goes below, not beside it. */
+@media (width < 900px) or (aspect-ratio < 4/5) {
+  .contact {
+    --photo-width: min(42cqw, 13rem);
+
+    height: auto;
+    margin-top: 5rem;
+    padding-bottom: clamp(0px, (100svh - 14.75rem - 2.85 * var(--photo-width)) / 2 - var(--space-l), 1.5rem);
+  }
+
+  .photo {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: var(--photo-width);
+    margin: 2.5rem auto 0;
+  }
+}

@@ -1,0 +1,30 @@
+/*
+ * The line starts at the top of the window, behind the header, so this goes up past the
+ * header and the space below it, and out to the window's sides.
+ *
+ * AboutScene is placed with the coordinates of its line (see squiggle.js), times
+ * --scene-unit. It all fits in the window, so that nothing happens out of sight.
+ * AboutStory picks up the line at --scene-exit.
+ */
+.page {
+  --scene-width: 1644;
+  --scene-height: 1062;
+  --scene-unit: min(100cqw / var(--scene-width), 100svh / var(--scene-height), 1.2px);
+  --exit-x: 1251; /* where the line leaves the scene, at the bottom */
+  --scene-exit: calc((var(--exit-x) - var(--scene-width) / 2) * var(--scene-unit)); /* from the middle */
+  --line-width: calc(5.5 * var(--scene-unit));
+
+  container-type: inline-size;
+  margin: calc(-1 * (var(--header-height) + 2 * var(--space-m) + var(--space-l))) calc(50% - 50vw) 0;
+  pointer-events: none; /* the menu is underneath */
+}
+
+/* Phones and upright tablets get the narrow line. */
+@media (width < 900px) or (aspect-ratio < 4/5) {
+  .page {
+    --scene-width: 620;
+    --scene-height: 1290;
+    --scene-unit: min(100cqw / var(--scene-width), 100svh / var(--scene-height));
+    --exit-x: 584;
+  }
+}

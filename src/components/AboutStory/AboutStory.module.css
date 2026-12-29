@@ -1,0 +1,224 @@
+/* Sizes are from the design, times --unit, with text no smaller than is easy to read. */
+.story {
+  --unit: min(100cqw / 1644, 1.2px);
+  --width: calc(1644 * var(--unit));
+  --text-start: calc(313 * var(--unit)); /* from the left side of the layout */
+  --body: max(22 * var(--unit), 1rem);
+
+  pointer-events: auto;
+}
+
+.story p {
+  max-width: none;
+  margin: 0;
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--line-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2; /* pathLength is 1, so this is one full line */
+  pointer-events: none;
+}
+
+.intro {
+  position: relative;
+  width: var(--width);
+  margin: 0 auto;
+  padding: calc(240 * var(--unit)) 0 calc(155 * var(--unit)) var(--text-start);
+}
+
+/* Marks where the line comes in. */
+.entry {
+  position: absolute;
+  top: 0;
+  left: calc(50% + var(--scene-exit));
+}
+
+.introText {
+  width: calc(800 * var(--unit));
+  font-size: var(--body);
+  line-height: 1.4;
+}
+
+.introText p + p {
+  margin-top: 1.4em;
+}
+
+.greeting {
+  font-size: max(36 * var(--unit), 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-transform: lowercase;
+}
+
+.principles {
+  margin-top: calc(50 * var(--unit));
+}
+
+.principlesTitle {
+  width: var(--width);
+  margin: 0 auto calc(27 * var(--unit));
+  padding-left: var(--text-start);
+  font-size: var(--body);
+  font-weight: 600;
+  text-transform: none; /* a sentence */
+}
+
+/* The lines across reach the window's sides. The ones down stick out a little. */
+.table {
+  --side: calc(50cqw - var(--width) / 2 + var(--text-start));
+  --gap: calc(20 * var(--unit));
+
+  display: grid;
+  grid-template-columns: calc(var(--side) + 374 * var(--unit)) calc(432 * var(--unit)) 1fr;
+  margin: 0;
+  padding: 0;
+  border: solid var(--color-line);
+  border-width: 1px 0;
+  list-style: none;
+}
+
+.table li {
+  position: relative;
+}
+
+.table li + li::before {
+  content: '';
+  position: absolute;
+  inset: calc(-20 * var(--unit)) auto calc(-30 * var(--unit)) 0;
+  border-left: 1px solid var(--color-line);
+}
+
+.table h3,
+.table p {
+  padding-left: var(--gap);
+}
+
+.table li:first-child :is(h3, p) {
+  padding-left: var(--side);
+}
+
+.table h3 {
+  margin: 0;
+  padding-block: calc(4 * var(--unit));
+  border-bottom: 1px solid var(--color-line);
+  font-size: max(29 * var(--unit), 1.25rem);
+  font-weight: 500;
+}
+
+.table p {
+  --text-width: 16.5em;
+
+  box-sizing: content-box;
+  max-width: var(--text-width);
+  padding-block: calc(9 * var(--unit)) calc(28 * var(--unit));
+  padding-right: var(--gap);
+  font-size: max(19 * var(--unit), 1rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.quote {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: calc(1048 * var(--unit));
+  height: calc(275 * var(--unit));
+  margin: calc(125 * var(--unit)) auto calc(60 * var(--unit));
+  font-size: calc(43 * var(--unit));
+  font-weight: 500;
+  line-height: 1.42;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.circle {
+  stroke: var(--color-digital);
+}
+
+.circle path {
+  visibility: hidden; /* until it's drawn */
+  stroke-dashoffset: 1;
+}
+
+.circle path[data-drawn] {
+  visibility: visible;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.3s cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+/* Phones and upright tablets: the line goes above and below the text, not beside it. */
+@media (width < 900px) or (aspect-ratio < 4/5) {
+  .story {
+    --unit: min(100cqw / 620, 1px);
+    --width: calc(620 * var(--unit));
+    --text-start: calc(40 * var(--unit));
+    --body: 1.125rem;
+  }
+
+  .intro {
+    padding: calc(200 * var(--unit)) var(--text-start) calc(190 * var(--unit));
+  }
+
+  .introText {
+    width: auto;
+  }
+
+  .principlesTitle {
+    margin-bottom: var(--space-m);
+    padding-right: var(--text-start);
+  }
+
+  .table {
+    display: block;
+    border-bottom: 0;
+  }
+
+  .table li + li::before {
+    content: none;
+  }
+
+  .table h3,
+  .table p,
+  .table li:first-child :is(h3, p) {
+    padding: 0.5rem var(--side);
+  }
+
+  .table h3 {
+    font-size: 1.375rem;
+  }
+
+  .table p {
+    --text-width: 20em;
+
+    padding-bottom: 1.5rem;
+    border-bottom: 0;
+  }
+
+  .table li {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .quote {
+    width: min(100cqw - 2rem, 26rem);
+    height: auto;
+    margin: 4.5rem auto 1rem;
+    padding: 4.25rem 2.5rem;
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circle path[data-drawn] {
+    transition: none;
+  }
+}

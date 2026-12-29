@@ -1,0 +1,14 @@
+.toggle {
+  /* The padding makes it easier to tap; the margin cancels it out visually. */
+  margin: -0.75rem;
+  padding: 0.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.icon {
+  display: block;
+  width: var(--toggle-size, 1.375rem); /* larger in the phone menu */
+}

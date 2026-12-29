@@ -1,0 +1,228 @@
+/*
+ * A case study: its title and details beside a picture, then its sections (see
+ * components/CaseStudy). --project-color comes from ProjectPage.jsx.
+ */
+.page {
+  --width: var(--list-width);
+  --side: calc((100vw - var(--width)) / 2); /* from the page's column to the window's edge */
+  --back-height: 2.75rem; /* the row with the link back */
+  --inset: 1.5rem; /* from the header's thin lines to its text */
+  --project-dark: color-mix(in srgb, var(--project-color), #000 25%); /* behind white text */
+
+  width: var(--width);
+  margin: 0 calc(50% - var(--width) / 2); /* centered, though wider than other pages' column */
+}
+
+/* Fills up along the top of the window while scrolling, where browsers can. */
+.progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    position: fixed;
+    z-index: 10;
+    inset: 0 0 auto;
+    display: block;
+    height: 4px;
+    background: var(--project-color);
+    transform-origin: left;
+    scale: 0 1; /* stays empty on pages too short to scroll */
+    animation: fill linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes fill {
+  to {
+    scale: 1 1;
+  }
+}
+
+.back {
+  display: block;
+  width: fit-content;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back .arrow {
+  scale: -1 1; /* points left */
+}
+
+.header {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: 3.5rem;
+  margin-top: calc(var(--back-height) - 1.5em);
+  margin-bottom: var(--space-l);
+}
+
+/* The title stays at the top, where the line from the die ends. */
+.text {
+  padding: var(--inset) 0;
+}
+
+.header h1 {
+  --size: clamp(2.25rem, 1.25rem + 2.8vw, 3.75rem);
+
+  margin: 0;
+  color: var(--project-color);
+  font-size: var(--size);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.header p {
+  margin: 0.5rem 0 0;
+  font-size: var(--text-medium);
+  text-wrap: balance;
+}
+
+/* It starts below the die, and ends beside the title's first row. */
+.line {
+  --above: calc(4.75rem + var(--back-height));
+
+  position: absolute;
+  top: calc(-1 * var(--above));
+  left: calc(-1 * var(--side) + var(--space-m) + 1.6rem);
+  width: calc(var(--side) - var(--space-m) - 3rem);
+  height: calc(var(--above) + var(--inset) + clamp(2.25rem, 1.25rem + 2.8vw, 3.75rem) * 0.6);
+  overflow: visible;
+  fill: none;
+  stroke: var(--project-color);
+  stroke-width: 5px;
+  stroke-linecap: round;
+  animation: draw 0.9s 0.3s ease-in-out backwards;
+}
+
+.line path {
+  vector-effect: non-scaling-stroke; /* it's stretched to fit, but not its thickness */
+}
+
+/* Growing from its start, the circle uncovers the line from one end to the other. */
+@keyframes draw {
+  from {
+    clip-path: circle(0 at 0 0);
+  }
+  to {
+    clip-path: circle(150% at 0 0);
+  }
+}
+
+/* One line, with commas between. */
+.disciplines {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  color: var(--project-color);
+  font-size: 1.25rem;
+  font-weight: 500;
+  list-style: none;
+}
+
+.disciplines li {
+  display: inline;
+}
+
+.disciplines li:not(:last-child)::after {
+  content: ', ';
+}
+
+/* As tall as the text, if that's taller. */
+.cover {
+  position: relative;
+}
+
+.cover[data-small='true'] {
+  justify-self: end;
+  width: 82%;
+}
+
+.cover[data-upright='true'] {
+  justify-self: end;
+  width: 64%;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Pictures with a plain background get more of it, instead of losing their sides. */
+.cover[style] img {
+  object-fit: contain;
+}
+
+/* Thin lines along the picture's sides, across the page. The page cuts off what's past the window. */
+.cover::before,
+.cover::after {
+  content: '';
+  position: absolute;
+  border: 0 solid var(--color-line);
+  pointer-events: none;
+}
+
+.cover::before {
+  inset: 0 -100vw;
+  border-width: 1px 0;
+}
+
+.cover::after {
+  inset: -2.25rem 0;
+  border-width: 0 1px;
+}
+
+.arrow {
+  width: 1.15em;
+  vertical-align: -0.08em;
+  transition: translate 0.2s ease-out;
+}
+
+@media (hover: hover) {
+  .back:hover .arrow {
+    translate: -0.2em 0;
+  }
+}
+
+/* No room for the line beside the title. */
+@media (width < 1150px) {
+  .line {
+    display: none;
+  }
+}
+
+/* The picture goes below the title. */
+@media (width < 1100px) {
+  .text {
+    padding: 0;
+  }
+
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .cover[data-small='true'],
+  .cover[data-upright='true'] {
+    justify-self: center;
+  }
+
+  .cover::after {
+    inset: -1.25rem 0;
+  }
+}
+
+@media (width < 700px) {
+  .back {
+    margin-top: -2rem; /* closer to the menu */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    animation: none;
+  }
+}

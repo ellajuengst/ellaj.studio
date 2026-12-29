@@ -1,0 +1,28 @@
+{
+  "name": "ellaj-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "oxlint",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/afacad": "^6.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "oxlint": "^1.100.0",
+    "vite": "^8.4.6",
+    "vite-plugin-svgr": "^5.2.0",
+    "vitest": "^5.1.2"
+  }
+}

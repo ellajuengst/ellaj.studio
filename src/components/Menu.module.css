@@ -1,0 +1,166 @@
+.items {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 3.125rem);
+  height: var(--header-height);
+  font-size: var(--text-large);
+  font-weight: 500;
+  line-height: normal; /* keeps the hover highlight as tall as the text */
+}
+
+.items a {
+  text-decoration: none;
+  transition:
+    scale 0.4s cubic-bezier(0.3, 1.6, 0.6, 1),
+    color 0.3s;
+}
+
+/* The current page's link is large and red. NavLink sets aria-current on it. */
+.items a[aria-current] {
+  color: var(--color-graphic);
+  scale: 1.45;
+  translate: 0 -0.1em; /* back in line with the smaller words */
+}
+
+@media (hover: hover) {
+  .items a[aria-current]:hover {
+    color: var(--color-background);
+  }
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  height: var(--header-height);
+}
+
+.button {
+  display: none;
+  z-index: 1; /* in front of the open menu, to close it */
+  position: relative;
+  /* The padding makes it easier to tap; the margin cancels it out visually. */
+  margin: -0.75rem;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--color-background); /* so it shows up over pictures */
+  color: inherit;
+  cursor: pointer;
+}
+
+.icon {
+  display: block;
+  width: 1.875rem;
+  overflow: visible;
+}
+
+.icon path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.25s,
+    opacity 0.15s;
+}
+
+/* While it's open, the buns cross into an x and the sausage goes away. */
+.button[aria-expanded='true'] [data-part='top-bun'] {
+  transform: translateY(8.5px) rotate(45deg) scale(1.25);
+}
+
+.button[aria-expanded='true'] [data-part='bottom-bun'] {
+  transform: translateY(-8.5px) rotate(-45deg) scale(1.25);
+}
+
+.button[aria-expanded='true'] [data-part='sausage'] {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+/* Once the page is scrolled down, the hot dog button opens the links beside it. */
+@media (width >= 600px) {
+  .menu[data-compact] .button {
+    display: block;
+    animation: appear 0.3s;
+  }
+
+  .menu[data-compact] .items {
+    position: absolute;
+    right: -1.25rem; /* it goes on behind the button, as one shape */
+    height: 3.5rem;
+    padding: 0 4.75rem 0 1.75rem;
+    border-radius: 2rem;
+    background: var(--color-background);
+  }
+
+  /* Here the current page's link is only red, not large. */
+  .menu[data-compact] .items a[aria-current] {
+    scale: 1;
+    translate: none;
+  }
+
+  .menu[data-compact] .button[aria-expanded='true'] + .items {
+    animation: slide-out 0.25s ease-out;
+  }
+
+  .menu[data-compact] .button[aria-expanded='false'] + .items {
+    visibility: hidden;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out {
+  from {
+    opacity: 0;
+    translate: 1.5rem 0;
+  }
+}
+
+/* On phones it opens the menu over the whole page. */
+@media (width < 600px) {
+  .button {
+    display: block;
+  }
+
+  .items {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+    height: auto;
+    background: var(--color-background);
+    font-size: 3rem;
+    --toggle-size: 2.25rem;
+    transition:
+      opacity 0.2s,
+      visibility 0.2s;
+  }
+
+  .button[aria-expanded='false'] + .items {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* The page behind stays where it is. */
+  :root:has(.button[aria-expanded='true']) {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon path,
+  .items,
+  .items a {
+    transition: none;
+  }
+
+  .menu[data-compact] .button,
+  .menu[data-compact] .button[aria-expanded='true'] + .items {
+    animation: none;
+  }
+}

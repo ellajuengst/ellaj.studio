@@ -1,0 +1,42 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 0 var(--space-m);
+  overflow-x: clip; /* the work page's lines reach the window's sides */
+}
+
+/* The header and footer span the window; the content is a centered column. */
+.main {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+}
+
+.main {
+  flex: 1;
+  padding: var(--space-l) 0;
+}
+
+/* The home page's scene fills the window. */
+.home {
+  max-width: none;
+  padding: 0;
+}
+
+.main:focus {
+  outline: none;
+}
+
+/* Off screen until reached with the Tab key. */
+.skipLink {
+  position: absolute;
+  left: var(--space-m);
+  transform: translateY(-200%);
+  padding: var(--space-s);
+  background: var(--color-background);
+}
+
+.skipLink:focus {
+  transform: none;
+}

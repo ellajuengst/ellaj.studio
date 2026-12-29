@@ -1,0 +1,89 @@
+.text {
+  margin: 0 0 1.25rem;
+}
+
+.notes {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1.4;
+  text-align: left;
+  transition: background-color 0.2s;
+}
+
+.note[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--project-color) 12%, var(--color-background));
+}
+
+.letter,
+.pin {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.letter {
+  border: 1px solid currentColor;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.note[aria-pressed='true'] .letter {
+  border-color: var(--project-dark);
+  background: var(--project-dark);
+  color: #fff;
+}
+
+.screen {
+  position: relative;
+}
+
+.screen img {
+  width: 100%;
+  border: 1px solid var(--color-line);
+}
+
+.pin {
+  position: absolute;
+  padding: 0;
+  border: 2px solid #fff;
+  background: var(--project-dark);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  translate: -50% -50%;
+  transition: scale 0.2s ease-out;
+}
+
+.pin[aria-pressed='true'] {
+  z-index: 1;
+  scale: 1.35;
+}
+
+.note:focus-visible,
+.pin:focus-visible {
+  outline: 2px solid var(--project-color);
+  outline-offset: 2px;
+}

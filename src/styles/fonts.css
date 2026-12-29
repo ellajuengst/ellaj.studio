@@ -1,0 +1,6 @@
+/* The font made from the logo's letters (see tools/font). */
+@font-face {
+  font-family: Ellaj;
+  src: url('../assets/fonts/Ellaj-Regular.woff2') format('woff2');
+  font-display: swap;
+}

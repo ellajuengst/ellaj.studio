@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.local
+*.log
+.DS_Store
+.claude/settings.local.json
+.venv/
+__pycache__/
+
+# Original photos, kept on this computer only. The site uses the finished ones in src/assets/photos/.
+/photos/

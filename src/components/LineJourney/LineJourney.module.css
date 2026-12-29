@@ -1,0 +1,27 @@
+/* Covers the page, so that nothing can be clicked on the way. */
+.window {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: clip;
+  touch-action: none;
+}
+
+.line {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+/* LineJourney.jsx sets these while we move from page to page. */
+:global([data-traveling]) {
+  overflow-x: clip;
+}
+
+:global([data-traveling] :is(main, footer)) {
+  translate: var(--page-offset);
+  will-change: translate; /* gets the page ready to move before it has to */
+}

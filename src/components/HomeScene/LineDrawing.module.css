@@ -1,0 +1,43 @@
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2; /* pathLength is 1, so this is one full line */
+  pointer-events: none;
+}
+
+.lines path {
+  visibility: hidden; /* until it's drawn */
+}
+
+/* Each line is the color of the dot it comes from. */
+.lines [data-line='graphic'] {
+  stroke: var(--color-graphic);
+}
+
+.lines [data-line='digital'] {
+  stroke: var(--color-digital);
+}
+
+.lines [data-line='branding'] {
+  stroke: var(--color-branding);
+}
+
+.narrow {
+  display: none;
+}
+
+@media (width < 900px) or (aspect-ratio < 4/5) {
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: block;
+  }
+}

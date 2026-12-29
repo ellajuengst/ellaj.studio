@@ -1,0 +1,61 @@
+/*
+ * Changing between light and dark, as a dark window shade: it's pulled down
+ * from the top and bounces at the bottom, then rolls back up for light mode.
+ *
+ * During the change the browser stacks two pictures of the page, "old" and
+ * "new". The dark one is the shade, and clipping it moves its bottom edge.
+ */
+::view-transition {
+  pointer-events: none; /* the page stays clickable */
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-theme='dark']::view-transition-new(root) {
+  animation: shade-down 0.9s both;
+}
+
+:root[data-theme='light']::view-transition-old(root) {
+  z-index: 1; /* the shade stays in front as it rolls up */
+  animation: shade-up 0.55s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+/* The percentage is how far the shade's edge is from the bottom of the window. */
+@keyframes shade-down {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    animation-timing-function: ease-in;
+  }
+  50% {
+    clip-path: inset(0);
+    animation-timing-function: ease-out;
+  }
+  66% {
+    clip-path: inset(0 0 8% 0);
+    animation-timing-function: ease-in;
+  }
+  82% {
+    clip-path: inset(0);
+    animation-timing-function: ease-out;
+  }
+  91% {
+    clip-path: inset(0 0 2% 0);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes shade-up {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}

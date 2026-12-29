@@ -1,0 +1,43 @@
+.untyped {
+  opacity: 0;
+}
+
+/* Takes up no room, so it doesn't move the text. */
+.cursor {
+  position: relative;
+}
+
+.cursor::after {
+  content: '';
+  position: absolute;
+  top: 0.05em;
+  left: 0.04em;
+  width: max(0.07em, 1.5px);
+  height: 1.15em;
+  background: currentColor;
+}
+
+/* Hidden until the letters have almost landed. */
+.waiting::after {
+  animation: blink 0.8s 1.7s infinite backwards;
+}
+
+/* Blinks a few times after the last word, then goes. */
+.done::after {
+  opacity: 0;
+  animation: blink 0.9s 4;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 0;
+  }
+  1%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0;
+  }
+}

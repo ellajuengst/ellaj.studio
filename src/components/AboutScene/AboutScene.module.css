@@ -1,0 +1,337 @@
+/* At least as tall as the window. */
+.window {
+  min-height: 100svh;
+}
+
+/*
+ * Placed with coordinates times --unit (see AboutPage.module.css).
+ *
+ * The --...-at values are when things happen, in seconds. The texts type themselves out
+ * after that, and then the milestones follow (see AboutScene.jsx).
+ */
+.scene {
+  --unit: var(--scene-unit);
+
+  --draw-time: 4.8s;
+  --start-at: 0.7s; /* as the line passes it */
+  --end-at: 4s; /* as the line gets there */
+  --milestone-gap: 0.22s;
+
+  position: relative;
+  width: calc(var(--scene-width) * var(--unit));
+  height: calc(var(--scene-height) * var(--unit));
+  margin: 0 auto;
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line path {
+  stroke-dasharray: 1 2; /* pathLength is 1, so this is one full line */
+  animation: draw var(--draw-time) cubic-bezier(0.45, 0.05, 0.4, 1) backwards;
+}
+
+.narrow {
+  display: none;
+}
+
+/* In windows taller than the drawing, the line goes on to the bottom. */
+.scene::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% + var(--scene-exit) - var(--line-width) / 2);
+  width: var(--line-width);
+  height: max(0px, 100svh - var(--scene-height) * var(--unit));
+  background: currentColor;
+  transform-origin: top;
+  animation: extend 0.3s calc(var(--draw-time) - 0.2s) backwards;
+}
+
+/* A dot's place is its center. */
+.place {
+  --x: var(--wide-x);
+  --y: var(--wide-y);
+
+  position: absolute;
+  top: calc(var(--y) * var(--unit));
+  left: calc(var(--x) * var(--unit));
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.dot {
+  --size: calc(18 * var(--unit));
+
+  position: absolute;
+  top: calc(-0.5 * var(--size));
+  left: calc(-0.5 * var(--size));
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: currentColor;
+  transition: scale 0.35s cubic-bezier(0.3, 1.8, 0.6, 1);
+  animation: pop 0.5s var(--at) cubic-bezier(0.3, 1.8, 0.6, 1) backwards;
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: calc(24 * var(--unit));
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  height: 0;
+  font-size: max(20 * var(--unit), 0.875rem);
+  font-weight: 500;
+  white-space: nowrap;
+  animation: appear 0.5s calc(var(--at) + 0.15s) backwards;
+}
+
+.arrow {
+  width: 1.4em;
+  rotate: 180deg;
+}
+
+.start,
+.title {
+  color: var(--color-graphic);
+}
+
+.end,
+.ending {
+  color: var(--color-branding);
+}
+
+.start {
+  --at: var(--start-at);
+}
+
+.end {
+  --at: var(--end-at);
+}
+
+.text {
+  position: absolute;
+  margin: 0;
+  font-size: calc(80 * var(--unit));
+  font-weight: 500;
+  line-height: calc(88.5 * var(--unit));
+  white-space: pre;
+}
+
+.title {
+  top: calc(158 * var(--unit));
+  right: calc(300 * var(--unit)); /* as far from the side as the ending */
+  text-align: right;
+}
+
+.ending {
+  top: calc(673 * var(--unit));
+  left: calc(300 * var(--unit));
+}
+
+.milestones {
+  margin: 0;
+  padding: 0;
+  color: var(--color-digital);
+  list-style: none;
+}
+
+.untyped {
+  opacity: 0;
+}
+
+/* The dots start popping up when this ends. */
+.milestones[data-waiting] {
+  visibility: hidden;
+}
+
+.milestones[data-waiting] .dot {
+  animation: none;
+}
+
+.milestone {
+  --at: calc(0.3s + var(--index) * var(--milestone-gap));
+
+  color: inherit;
+}
+
+/* Larger than the dot, so it's easy to hit. */
+button.milestone {
+  cursor: pointer;
+  outline: none; /* the dot grows and its note shows instead */
+  pointer-events: auto;
+}
+
+button.milestone::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * max(20 * var(--unit), 1.25rem));
+  border-radius: 50%;
+}
+
+.milestone:is(:hover, :focus) .dot {
+  scale: 1.8;
+}
+
+/* The notes are outside of the tangle, on the side closest to their dot. */
+.note {
+  position: absolute;
+  max-width: none;
+  margin: 0;
+  font-size: max(24 * var(--unit), 1rem);
+  font-weight: 500;
+  line-height: 1.3;
+  opacity: 0;
+  scale: 0.8;
+  text-wrap: balance;
+  transition:
+    opacity 0.15s,
+    scale 0.35s cubic-bezier(0.3, 1.8, 0.6, 1);
+}
+
+.milestone:is(:hover, :focus) + .note {
+  opacity: 1;
+  scale: 1;
+}
+
+.top {
+  top: calc(325 * var(--unit));
+  right: calc((1644 - 552) * var(--unit));
+  width: calc(290 * var(--unit));
+  text-align: right;
+  transform-origin: right;
+}
+
+.right {
+  top: calc(540 * var(--unit));
+  left: calc(1100 * var(--unit));
+  width: calc(320 * var(--unit));
+  transform-origin: top left;
+}
+
+.left {
+  bottom: calc((1062 - 640) * var(--unit));
+  right: calc((1644 - 525) * var(--unit));
+  width: calc(350 * var(--unit));
+  text-align: right;
+  transform-origin: right;
+}
+
+.lowerRight {
+  top: calc(610 * var(--unit));
+  left: calc(1060 * var(--unit));
+  width: calc(340 * var(--unit));
+  transform-origin: left;
+}
+
+.bottomRight {
+  top: calc(690 * var(--unit));
+  left: calc(1112 * var(--unit));
+  width: calc(350 * var(--unit));
+  transform-origin: left;
+}
+
+@keyframes extend {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 0.5em;
+  }
+}
+
+/* Phones and upright tablets get the narrow line, with the text above and below the tangle. */
+/* Phones and upright tablets get the narrow line, with the text above and below the tangle. */
+@media (width < 900px) or (aspect-ratio < 4/5) {
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: block;
+  }
+
+  .place {
+    --x: var(--narrow-x);
+    --y: var(--narrow-y);
+  }
+
+  /* The last dot is close to the side, so its label goes on the left. */
+  .end .label {
+    right: calc(24 * var(--unit));
+    left: auto;
+    flex-direction: row-reverse;
+  }
+
+  .end .arrow {
+    rotate: none;
+  }
+
+  .text {
+    font-size: calc(48 * var(--unit));
+    line-height: calc(57 * var(--unit));
+  }
+
+  .title {
+    top: calc(262 * var(--unit));
+    right: calc(30 * var(--unit));
+  }
+
+  .ending {
+    top: calc(1095 * var(--unit));
+    left: calc(30 * var(--unit));
+  }
+
+  /* All in one spot, between the tangle and the ending. */
+  .note {
+    top: auto;
+    right: auto;
+    bottom: calc((1290 - 1088) * var(--unit));
+    left: calc(30 * var(--unit));
+    width: calc(460 * var(--unit));
+    line-height: 1.25;
+    text-align: left;
+    transform-origin: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .scene::after,
+  .line path {
+    animation: none;
+    transition: none;
+  }
+}

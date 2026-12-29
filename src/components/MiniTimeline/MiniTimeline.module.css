@@ -1,0 +1,27 @@
+.frame {
+  position: relative;
+  container-type: inline-size;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The year and temperature at the tip of the ribbon. */
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.15em 0.7em;
+  border-radius: 1em;
+  background: color-mix(in srgb, var(--year-color) 30%, var(--color-background));
+  font-size: clamp(0.5625rem, 5cqw, 1rem); /* in step with the frame */
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: pre;
+  opacity: 0;
+}

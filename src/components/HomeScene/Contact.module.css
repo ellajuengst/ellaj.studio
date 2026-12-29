@@ -1,0 +1,27 @@
+/* The line is placed with the coordinates of CONTACT_DRAWINGS in lines.js, times --unit. */
+.section {
+  position: relative;
+  height: calc(410 * var(--unit));
+}
+
+.drawing {
+  position: absolute;
+  inset: 0 auto 0 var(--drawing-left);
+  width: var(--drawing-width);
+}
+
+/* The line ends beside the heading. */
+.details {
+  position: absolute;
+  inset: calc(64 * var(--unit)) 0 auto;
+}
+
+@media (width < 900px) or (aspect-ratio < 4/5) {
+  .section {
+    height: calc(300 * var(--unit));
+  }
+
+  .details {
+    top: calc(61 * var(--unit) - 1.3rem);
+  }
+}

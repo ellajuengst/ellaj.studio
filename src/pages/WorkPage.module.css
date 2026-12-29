@@ -1,0 +1,19 @@
+.heading {
+  margin-top: -2rem; /* closer to the menu than other pages start */
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 1.5rem;
+  font-size: calc(1.3 * var(--text-medium));
+  font-weight: 500;
+}
+
+/* The menu already says "work" in large red letters, so the title is only for
+   screen readers. Phones show it, as their menu is closed. */
+@media (width >= 600px) {
+  .title {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}

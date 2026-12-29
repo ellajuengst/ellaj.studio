@@ -1,0 +1,71 @@
+/* Base styles for plain HTML elements. Component styles live in *.module.css. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+/* Titles and labels have no capitals. Sentences keep theirs. */
+h1,
+h2,
+h3,
+dt {
+  text-transform: lowercase;
+}
+
+p {
+  max-width: var(--text-width);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+/* Selected text, as when copying it. */
+::selection {
+  background: var(--color-branding);
+  color: #fff;
+}
+
+/*
+ * Hovered links swap the text and background colors, like selected text. The highlight
+ * leaves out the empty space Afacad has above and below its letters, so change the
+ * percentages with the font. highlight.js sets data-no-tails.
+ */
+@media (hover: hover) {
+  a:hover {
+    --bottom: 94%; /* below the tails of letters like g and y */
+
+    background: linear-gradient(transparent 19%, var(--color-text) 19% var(--bottom), transparent var(--bottom));
+    box-decoration-break: clone; /* highlights each line of a wrapped link */
+    -webkit-box-decoration-break: clone;
+    color: var(--color-background);
+    text-decoration: none;
+  }
+
+  a[data-no-tails]:hover {
+    --bottom: 80%;
+  }
+}

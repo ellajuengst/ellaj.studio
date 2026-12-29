@@ -1,0 +1,64 @@
+/* Sizes are from the design, times --unit. Its page is a container, as wide as the window. */
+.details {
+  --unit: min(100cqw / 1644, 1.2px);
+  --names: calc(50% - 210 * var(--unit)); /* how wide the column with the names is */
+  --gap: max(12 * var(--unit), 0.625rem);
+  --stick-out: calc(39 * var(--unit)); /* of the line down, above and below the ones across */
+
+  position: relative;
+  padding-bottom: var(--stick-out);
+}
+
+/* The line down. */
+.details::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 var(--names);
+  border-left: 1px solid var(--color-line);
+}
+
+.details h2 {
+  margin: 0;
+  padding: 0 0 calc(5 * var(--unit)) calc(var(--names) + var(--gap));
+  font-size: max(32 * var(--unit), 1.5rem);
+  font-weight: 500;
+  line-height: calc(var(--stick-out) - 5 * var(--unit));
+}
+
+.details dl {
+  margin: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--names) 1fr;
+  align-items: center;
+  min-height: max(44 * var(--unit), 2.25rem);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.row dt {
+  padding-right: var(--gap);
+  font-size: max(22 * var(--unit), 1.125rem);
+  font-weight: 500;
+  text-align: right;
+}
+
+.row dd {
+  margin: 0;
+  padding-left: var(--gap);
+  font-size: max(18 * var(--unit), 1rem);
+}
+
+.row a {
+  text-decoration: none;
+}
+
+@media (width < 900px) or (aspect-ratio < 4/5) {
+  .details {
+    --unit: min(100cqw / 620, 1px);
+    --names: calc(50% - 140 * var(--unit));
+    --stick-out: 2.75rem;
+  }
+}

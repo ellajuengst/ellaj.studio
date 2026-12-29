@@ -1,0 +1,201 @@
+/*
+ * The scene is taller than the window. Its stage stays put while the extra
+ * height scrolls past, and that scrolling moves everything in the drawing.
+ *
+ * Positions are coordinates in the design, times --unit (see HomePage.module.css).
+ * The --pan-to-lists, --pan-to-gather, --pan-to-overlap, --dropped and --gathered values come from
+ * HomeScene.jsx, and go from 0 to 1.
+ */
+.scene {
+  height: var(--scene-height);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+.drawing {
+  /* The middle of the logo and tagline starts in the middle of the window. */
+  --top: calc(50svh - 538 * var(--unit));
+  --height: calc(2057 * var(--unit));
+  --gathered-bottom: calc(1457 * var(--unit));
+
+  /* How far to move up to see all of the lists, then the gathered list, and then the end. */
+  --lists-pan: max(0px, var(--top) + 1250 * var(--unit) - 100svh);
+  --gather-pan: calc(var(--top) + var(--gathered-bottom) - 55svh);
+  --overlap-pan: calc(var(--top) + var(--height) - var(--work-start));
+
+  position: absolute;
+  top: var(--top);
+  left: var(--drawing-left);
+  width: var(--drawing-width);
+  height: var(--height);
+  transform: translateY(
+    calc(
+      -1 * var(--lists-pan) * var(--pan-to-lists, 0) - (var(--gather-pan) - var(--lists-pan)) * var(--pan-to-gather, 0) -
+        (var(--overlap-pan) - var(--gather-pan)) * var(--pan-to-overlap, 0)
+    )
+  );
+}
+
+.hero {
+  position: absolute;
+  top: calc(337.6 * var(--unit));
+  left: calc(484 * var(--unit));
+  width: calc(660.5 * var(--unit));
+}
+
+.title {
+  margin: 0;
+}
+
+.tagline {
+  max-width: calc(640 * var(--unit)); /* breaks the line after "graphic design," */
+  margin: calc(36 * var(--unit)) 0 0;
+  font-size: calc(24 * var(--unit));
+  line-height: 1.4;
+}
+
+/*
+ * Each list has a place of its own (x, y), and a place in the gathered list.
+ * Its name is placed from the list's top left corner.
+ */
+.skills {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0; /* until its line arrives */
+  transform: translate(
+    calc((var(--x) + (var(--gathered-x) - var(--x)) * var(--gathered, 0)) * var(--unit)),
+    calc((var(--y) + (var(--gathered-y) - var(--y)) * var(--dropped, 0)) * var(--unit))
+  );
+
+  --y: 1088;
+  --gathered-x: 767;
+}
+
+.graphic {
+  --x: 380;
+  --gathered-y: 1098;
+  --gathered-name-y: 75;
+}
+
+.digital {
+  --x: 796;
+  --gathered-y: 1201;
+  --gathered-name-y: 19;
+}
+
+.branding {
+  --x: 1258;
+  --gathered-y: 1285;
+  --gathered-name-y: -19;
+}
+
+.category {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 17 * var(--unit));
+  margin: 0;
+  font-size: calc(30.5 * var(--unit));
+  font-weight: 500;
+  line-height: calc(32 * var(--unit));
+  transform: translateY(calc(var(--gathered-name-y) * var(--dropped, 0) * var(--unit)));
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  font-size: max(19 * var(--unit), 0.75rem);
+  line-height: 1.06;
+  list-style: none;
+  white-space: nowrap;
+}
+
+/* Phones and upright tablets get their own, taller drawing. */
+@media (width < 900px) or (aspect-ratio < 4/5) {
+  .drawing {
+    --top: calc(50svh - 318 * var(--unit));
+    --height: calc(1469 * var(--unit));
+    --gathered-bottom: calc(1081 * var(--unit));
+    --lists-pan: max(0px, var(--top) + 880 * var(--unit) - 100svh);
+  }
+
+  .hero {
+    top: calc(214.2 * var(--unit));
+    left: calc(51.5 * var(--unit));
+    width: calc(287 * var(--unit));
+  }
+
+  .tagline {
+    margin: calc(18 * var(--unit)) 0 0;
+    font-size: calc(15 * var(--unit));
+  }
+
+  .skills {
+    --y: 780;
+    --gathered-x: 203;
+  }
+
+  .graphic {
+    --x: 22;
+    --gathered-y: 786.5;
+    --gathered-name-y: 66.5;
+  }
+
+  .digital {
+    --x: 155;
+    --gathered-y: 879;
+    --gathered-name-y: 15;
+  }
+
+  .branding {
+    --x: 276;
+    --gathered-y: 954;
+    --gathered-name-y: -19;
+  }
+
+  /* The names start above their lists. They fade out while the lists drop, and
+     back in to the left of them. --moved jumps from 0 to 1 while they're hidden. */
+  .category {
+    --moved: clamp(0, (var(--dropped, 0) - 0.5) * 1000, 1);
+
+    right: auto;
+    left: 0;
+    font-size: calc(22 * var(--unit));
+    line-height: calc(24 * var(--unit));
+    transform: translate(
+      calc((-100% - 10 * var(--unit)) * var(--moved)),
+      calc((-27 + (var(--gathered-name-y) + 27) * var(--moved)) * var(--unit))
+    );
+    opacity: max(1 - 3 * var(--dropped, 0), 3 * var(--gathered, 0) - 2);
+  }
+
+  .list {
+    font-size: calc(14 * var(--unit));
+    line-height: 1.25;
+  }
+}
+
+/* No animation: the finished drawing, on a page that scrolls as usual. */
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .stage {
+    position: relative;
+    height: auto;
+  }
+
+  .stage {
+    overflow-y: visible; /* the balls reach a little below it */
+  }
+
+  .drawing {
+    position: relative;
+    top: 0;
+    margin-top: var(--top);
+    transform: none;
+  }
+}

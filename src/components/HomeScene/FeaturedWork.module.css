@@ -1,0 +1,219 @@
+/*
+ * The section is taller than the window. Its stage stays put while the extra height
+ * scrolls past, and that scrolling moves on through the projects.
+ *
+ * Positions are coordinates in the design, times --unit (see HomePage.module.css).
+ * --painted (0 to 1) comes from FeaturedWork.jsx.
+ */
+.section {
+  /* The space above the list. Short windows get less, so that the whole list fits. */
+  --list-top: clamp(76 * var(--unit), 100svh - 620 * var(--unit), 124 * var(--unit));
+
+  /* The line's straight start. It scrolls out of the window before the stage stays put. */
+  --lead: calc(64 * var(--unit));
+
+  position: relative;
+  height: calc(100svh + var(--lead) + var(--project-count) * 75svh);
+  margin-top: calc(var(--work-start) - 100svh); /* up to just below the balls */
+  pointer-events: none; /* it starts out on top of the scene above */
+}
+
+.stage {
+  position: sticky;
+  top: calc(-1 * var(--lead));
+  height: calc(100svh + var(--lead));
+  overflow: clip;
+}
+
+.drawing {
+  position: absolute;
+  top: 0;
+  left: var(--drawing-left);
+  width: var(--drawing-width);
+  height: calc(1464 * var(--unit));
+}
+
+/* For screen readers only: the pictures speak for themselves. */
+.heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.work {
+  padding: calc(var(--lead) + var(--list-top)) 0 0 calc(var(--drawing-left) + 341 * var(--unit));
+  opacity: 0; /* until the line sets off */
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.viewAll {
+  display: inline-block;
+  margin-top: calc(14 * var(--unit));
+  font-size: max(24 * var(--unit), 1rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.arrow {
+  width: 1.15em;
+  margin-left: 0.15em;
+  vertical-align: -0.08em;
+  transition: translate 0.2s ease-out;
+}
+
+@media (hover: hover) {
+  .viewAll:hover .arrow {
+    translate: 0.2em 0;
+  }
+
+  .viewAll:hover {
+    padding-right: 0.3em; /* so the highlight still covers the arrow */
+  }
+}
+
+.title {
+  width: fit-content;
+  margin: 0;
+  font-size: calc(54 * var(--unit));
+  font-weight: 500;
+  line-height: calc(78 * var(--unit));
+  transition: color 0.3s;
+}
+
+.open .title {
+  color: var(--project-color);
+}
+
+.title a {
+  text-decoration: none;
+}
+
+/* Opens and closes by growing from no height to the height of what's inside. */
+.details {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.45s ease-in-out,
+    opacity 0.3s;
+}
+
+.open .details {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.detailsInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.summary {
+  width: calc(400 * var(--unit));
+  margin: 0;
+  padding: calc(4 * var(--unit)) 0 calc(18 * var(--unit));
+  font-size: max(22 * var(--unit), 1rem);
+  line-height: 1.35;
+}
+
+/* Placed in the stage, beside the middle of the list. */
+.picture,
+.picture:hover {
+  position: absolute;
+  top: calc(var(--lead) + var(--list-top) + 6 * var(--unit));
+  left: calc(var(--drawing-left) + 902 * var(--unit));
+  width: calc(616 * var(--unit));
+  height: calc(539 * var(--unit));
+  background: none;
+  visibility: hidden;
+}
+
+.open .picture {
+  visibility: visible;
+}
+
+/* On phones the picture is part of the list, below its project's description. */
+@media (width < 900px) or (aspect-ratio < 4/5) {
+  .section {
+    --lead: calc(40 * var(--unit));
+  }
+
+  .drawing {
+    height: calc(1040 * var(--unit));
+  }
+
+  .work {
+    padding: calc(var(--lead) + 114 * var(--unit)) 0 0 calc(var(--drawing-left) + 48 * var(--unit));
+  }
+
+  .title {
+    font-size: calc(27 * var(--unit));
+    line-height: calc(40 * var(--unit));
+  }
+
+  .summary {
+    width: calc(310 * var(--unit));
+    padding: 0 0 calc(8 * var(--unit));
+    font-size: calc(17 * var(--unit));
+  }
+
+  .viewAll {
+    margin-top: calc(8 * var(--unit));
+    font-size: calc(18 * var(--unit));
+  }
+
+  .picture,
+  .picture:hover {
+    --height: min(270 * var(--unit), 100svh - 475 * var(--unit));
+
+    position: static;
+    display: block;
+    width: calc(var(--height) * 640 / 560);
+    height: var(--height);
+    margin-bottom: calc(10 * var(--unit));
+  }
+}
+
+/* No animation: every project with its picture, on a page that scrolls as usual. */
+@media (prefers-reduced-motion: reduce) {
+  .section,
+  .stage {
+    position: relative;
+    top: 0;
+    height: auto;
+    margin-top: 0;
+  }
+
+  .work {
+    padding-bottom: 6rem;
+  }
+
+  .project .title {
+    color: var(--project-color);
+  }
+
+  .details,
+  .open .details {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: none;
+  }
+
+  .picture,
+  .picture:hover,
+  .open .picture {
+    position: static;
+    display: block;
+    margin-bottom: 2rem;
+    visibility: visible;
+  }
+}

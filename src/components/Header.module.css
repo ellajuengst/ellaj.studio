@@ -1,0 +1,109 @@
+.header {
+  --mark-height: 3.25rem;
+
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--header-height) + 2 * var(--space-m)); /* also without the menu in it */
+  gap: clamp(1.25rem, 3vw, 3.125rem);
+  padding: var(--space-m) var(--space-s) var(--space-m) 0;
+}
+
+.homeLink,
+.homeLink:hover {
+  display: block;
+  background: none;
+  color: inherit;
+}
+
+.mark {
+  display: block;
+  width: auto;
+  height: var(--mark-height);
+  overflow: visible; /* its corners stick out while it rolls */
+  color: inherit; /* not the dark gray set in the file, so it's white in dark mode */
+}
+
+.mark [data-kind] {
+  fill: var(--kind-color);
+}
+
+/* The same colors as the large logo's dots. */
+.mark [data-kind='graphic'] {
+  --kind-color: var(--color-graphic);
+}
+
+.mark [data-kind='digital'] {
+  --kind-color: var(--color-digital);
+  --delay: 0.08s;
+}
+
+.mark [data-kind='branding'] {
+  --kind-color: var(--color-branding);
+  --delay: 0.16s;
+}
+
+.menu {
+  margin-left: auto;
+}
+
+/* Once the page is scrolled down, the menu is a button in the corner of the window. */
+.menu[data-compact] {
+  position: fixed;
+  top: var(--space-m);
+  right: calc(var(--space-m) + var(--space-s));
+  z-index: 3;
+}
+
+/* On the home page the header sits over the drawing. */
+.floating {
+  position: absolute;
+  top: 0;
+  right: var(--space-m);
+  z-index: 1;
+}
+
+/* The small logo stays in the corner. Its shadow is the background's color, so
+   there's a gap around it when the drawing passes behind. */
+.floating .homeLink {
+  position: fixed;
+  top: calc(var(--space-m) + (var(--header-height) - var(--mark-height)) / 2);
+  left: var(--space-m);
+  filter: drop-shadow(0 0 2px var(--color-background)) drop-shadow(0 0 2px var(--color-background));
+}
+
+/* Its top dots are see-through, like the others, until the large logo's dots
+   change color (see HomeScene.jsx). */
+.floating [data-kind] {
+  transition: fill 0.2s var(--delay, 0s);
+}
+
+:root:not(:has([data-colored])) .floating [data-kind] {
+  fill: transparent;
+}
+
+/* The header waits for the home page's tagline to be typed, then fades in.
+   It shows right away for anyone who reaches it with the Tab key. */
+.floating > * {
+  transition: opacity 0.8s;
+}
+
+:root:has([data-typing]) .floating:not(:focus-within) > * {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* On phones the menu is a button, which always stays in its corner. */
+@media (width < 600px) {
+  .menu,
+  .menu[data-compact] {
+    position: fixed;
+    top: var(--space-m);
+    right: calc(var(--space-m) + var(--space-s));
+    z-index: 1;
+  }
+
+  .homeLink {
+    position: relative;
+    z-index: 2; /* in front of the open menu */
+  }
+}

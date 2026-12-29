@@ -1,0 +1,83 @@
+.outlined {
+  position: relative;
+  width: var(--list-width);
+  margin: 0 calc(50% - var(--list-width) / 2); /* centered, though wider than the page's column */
+}
+
+/* The outline along the top and sides, on top of the gray lines. The chosen filter's tab opens into it. */
+.outlined::after {
+  content: '';
+  position: absolute;
+  inset: -1px -1px 0;
+  border: solid var(--outline-color);
+  border-width: 1px 1px 0;
+  pointer-events: none;
+  transition: border-color 0.2s;
+}
+
+.list {
+  --side: calc((100vw - var(--list-width)) / 2); /* from the list to the window's edge */
+  --gap: 1.75rem;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  min-width: 0;
+}
+
+/* The lines above and below a row span the window. */
+.item::before {
+  content: '';
+  position: absolute;
+  inset: -1px auto -1px calc(-1 * var(--side));
+  width: 100vw;
+  border: solid var(--color-line);
+  border-width: 1px 0;
+  pointer-events: none;
+}
+
+/* The first project in a row draws them for both. */
+@media (width >= 700px) {
+  .item:nth-child(even)::before {
+    content: none;
+  }
+}
+
+/* The lines along the columns run on below the last row: two on the outsides... */
+.list::before {
+  content: '';
+  position: absolute;
+  inset: 0 -1px calc(-1 * var(--space-l));
+  border: solid var(--color-line);
+  border-width: 0 1px;
+  pointer-events: none;
+}
+
+/* ...and two in the middle. */
+.list::after {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - var(--gap) / 2) calc(-1 * var(--space-l));
+  border: solid var(--color-line);
+  border-width: 0 1px;
+  pointer-events: none;
+}
+
+/* One per row on phones. */
+@media (width < 700px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+
+  .list::after {
+    content: none;
+  }
+}

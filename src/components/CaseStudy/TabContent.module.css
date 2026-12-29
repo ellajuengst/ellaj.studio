@@ -1,0 +1,42 @@
+/* A persona: who they are beside their photo. */
+.person {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.person p {
+  margin: 0;
+}
+
+.person .note {
+  width: fit-content;
+  margin-bottom: 0.75rem;
+  padding: 0.1em 0.9em;
+  border-radius: 2em;
+  background: var(--color-card);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.person img {
+  width: 100%;
+}
+
+.listTitle {
+  margin: 1.75rem 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+@media (width < 600px) {
+  .person {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .person img {
+    width: 12rem;
+  }
+}

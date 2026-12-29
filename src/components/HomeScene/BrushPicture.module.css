@@ -1,0 +1,23 @@
+.picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 8px rgb(0 0 0 / 12%)); /* pale pictures need an edge */
+}
+
+.stroke {
+  fill: none;
+  stroke: #fff; /* white parts of a mask show */
+  stroke-width: 156; /* the size of the brush */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2; /* pathLength is 1, so this is one full stroke */
+  stroke-dashoffset: calc(1 - var(--painted, 0));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stroke {
+    stroke-dashoffset: 0;
+  }
+}

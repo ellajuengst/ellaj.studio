@@ -1,0 +1,113 @@
+.card {
+  --title-height: 2.875rem;
+  --darkened: brightness(0.7); /* the picture on hover */
+
+  /* Falls, then bounces twice, like the dark mode shade (see theme-shade.css). */
+  --bounce: linear(
+    0, 0.04 10%, 0.16 20%, 0.36 30%, 0.64 40%, 1 50%,
+    0.965 54%, 0.94 58%, 0.92 66%, 0.94 74%, 0.965 78%, 1 82%,
+    0.985 86.5%, 0.98 91%, 0.985 95.5%, 1
+  );
+
+  position: relative;
+  display: block;
+  aspect-ratio: 620 / 445;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.card:hover {
+  background: none;
+  color: inherit;
+}
+
+.picture {
+  width: 100%;
+  height: calc(100% - var(--title-height));
+  object-fit: cover;
+  transition: filter 0.45s;
+}
+
+.tags {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.875rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 0.3em 1.4em;
+  border-radius: 2em;
+  background: var(--color-background);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* Only the title shows until the panel slides up. */
+.panel {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 1.5rem;
+  background: var(--color-background);
+  transform: translateY(calc(100% - var(--title-height)));
+  transition: transform 0.9s var(--bounce);
+}
+
+.title {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--text-medium);
+  font-weight: 500;
+  line-height: var(--title-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.description {
+  margin: 0;
+  padding: 0.25rem 0 1.5rem;
+  line-height: 1.45;
+}
+
+.card:focus-visible .picture {
+  filter: var(--darkened);
+}
+
+.card:focus-visible .panel {
+  transform: none;
+  transition: transform 0.45s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .card:hover .picture {
+    filter: var(--darkened);
+  }
+
+  .card:hover .panel {
+    transform: none;
+    transition: transform 0.45s cubic-bezier(0.5, 0, 0.2, 1);
+  }
+}
+
+@media (width < 1100px) {
+  .tags {
+    gap: 0.5rem;
+  }
+
+  .tag {
+    padding: 0.2em 0.9em;
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card .panel {
+    transition: none !important;
+  }
+}

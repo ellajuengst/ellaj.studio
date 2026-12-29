@@ -1,0 +1,30 @@
+.page {
+  --scene-height: 620svh; /* how far there is to scroll through HomeScene */
+
+  container-type: inline-size; /* so that 100cqw is this page's width */
+  margin: 0 calc(-1 * var(--space-m)); /* out to the edges of the window */
+}
+
+/*
+ * The home page is one long drawing, placed with the coordinates of the design.
+ * A --unit is one pixel of the design. The drawing is as wide as the window
+ * allows, with the middle of the logo in the middle of the window.
+ */
+.page > * {
+  --unit: min(100cqw / 1462, 100svh / 700, 1.05px);
+  --drawing-width: calc(1636 * var(--unit));
+  --drawing-left: calc(50cqw - 814 * var(--unit));
+
+  /* Where the featured work starts in the window when the scene above it ends.
+     It's just below the three balls. */
+  --work-start: calc(62svh + 41 * var(--unit));
+}
+
+/* Phones and upright tablets get their own, taller drawing. */
+@media (width < 900px) or (aspect-ratio < 4/5) {
+  .page > * {
+    --unit: min(100cqw / 390, max(100svh / 640, 1px), 1.6px);
+    --drawing-width: calc(390 * var(--unit));
+    --drawing-left: calc(50cqw - 195 * var(--unit));
+  }
+}
